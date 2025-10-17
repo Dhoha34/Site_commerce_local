@@ -1,0 +1,9 @@
+
+footer {
+    border-top: 2px solid grey;
+    font-size: 0.75em;
+}
+
+footer a {
+    margin-left: 10px;
+}

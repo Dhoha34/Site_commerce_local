@@ -1,0 +1,125 @@
+<div class="container d-flex justify-content-center align-items-center">
+  <form (ngSubmit)="onSubmit(signupForm)" #signupForm="ngForm" class="p-4 rounded shadow-sm w-100" novalidate>
+
+    <!-- Message de succès et d'échec -->
+    @if(successMessage) {
+    <div class="alert alert-success">
+      {{ successMessage }}
+    </div>
+    }
+
+    @if(failMessage) {
+    <div class="alert alert-danger">
+      {{ failMessage }}
+    </div>
+    }
+
+    <!-- Conteneur principal -->
+    <div class="row d-flex justify-content-center align-items-center">
+      <!-- Section Coordonnées personnelles -->
+      <div class="col-md-10">
+        <h2 class="text-center text-primary fw-bold">{{ title }}</h2>
+        <p>Inscrivez-vous maintenant et accédez à nos services.</p>
+        <fieldset class="border border-primary rounded p-3 mb-4">
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="id-nom" class="form-label text-primary">Nom</label>
+              <input type="text" name="nom" id="id-nom" [(ngModel)]="nom" class="form-control form-control-lg "
+                [class.is-invalid]="signupForm.submitted && !nom" required aria-describedby="nom-error"
+                placeholder="Entrez votre nom" />
+              @if(signupForm.submitted && !nom){
+              <div class="invalid-feedback" id="nom-error">Nom est requis.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label for="id-prenom" class="form-label text-primary">Prénom</label>
+              <input type="text" name="prenom" id="id-prenom" [(ngModel)]="prenom" class="form-control form-control-lg "
+                [class.is-invalid]="signupForm.submitted && !prenom" required aria-describedby="prenom-error"
+                placeholder="Entrez votre prénom" />
+              @if(signupForm.submitted && !prenom){
+              <div class="invalid-feedback" id="prenom-error">Prénom est requis.</div>
+              }
+            </div>
+          </div>
+
+          <!-- Email et Téléphone  -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="id-email" class="form-label text-primary">Email</label>
+              <input type="email" name="email" id="id-email" [(ngModel)]="email" class="form-control form-control-lg "
+                [class.is-invalid]="signupForm.submitted && !email" required email aria-describedby="email-error"
+                placeholder="exemple@email.com" />
+              @if(signupForm.submitted && !email){
+              <div class="invalid-feedback" id="email-error">Email est requis et doit être valide.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label for="id-telephone" class="form-label text-primary">Téléphone</label>
+              <input type="tel" name="telephone" id="id-telephone" [(ngModel)]="telephone"
+                class="form-control form-control-lg " [class.is-invalid]="signupForm.submitted && !telephone" required
+                pattern="^[0-9]{10}$" placeholder="10 chiffres" aria-describedby="telephone-error" />
+              @if(signupForm.submitted && !telephone){
+              <div class="invalid-feedback" id="telephone-error">Téléphone est requis et doit comporter 10 chiffres.
+              </div>
+              }
+            </div>
+          </div>
+
+          <!-- Mot de passe et Confirmer le mot de passe -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="id-motDePasse" class="form-label text-primary">Mot de passe</label>
+              <input type="password" name="motDePasse" id="id-motDePasse" [(ngModel)]="motDePasse"
+                class="form-control form-control-lg " [class.is-invalid]="signupForm.submitted && !motDePasse" required
+                minlength="6" aria-describedby="motDePasse-error" placeholder="minimum 6 caractères" />
+              @if(signupForm.submitted && !motDePasse){
+              <div class="invalid-feedback" id="motDePasse-error">Le mot de passe est requis (minimum 6 caractères).
+              </div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label for="id-password-confirm" class="form-label text-primary">Confirmer le mot de passe</label>
+              <input type="password" name="passwordConfirm" id="id-password-confirm" [(ngModel)]="passwordConfirm"
+                class="form-control form-control-lg " [class.is-invalid]="signupForm.submitted && !passwordConfirm"
+                required minlength="6" aria-describedby="passwordConfirm-error" placeholder="" />
+              @if(signupForm.submitted && !passwordConfirm){
+              <div class="invalid-feedback" id="passwordConfirm-error">La confirmation du mot de passe est requise.
+              </div>
+              }
+            </div>
+          </div>
+
+          <!-- bouton Oui/Non -->
+          <div class="mb-4">
+            <label class="form-label text-primary">Vous êtes commerçant ?</label>
+            <div class="form-check form-check-inline mx-3">
+              <input class="form-check-input" type="radio" name="isCommercant" id="acceptYes" [(ngModel)]="isCommercant"
+                value="1" required />
+              <label class="form-check-label" for="acceptYes">Oui</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="isCommercant" id="acceptNo" [(ngModel)]="isCommercant"
+                value="0" required />
+              <label class="form-check-label" for="acceptNo">Non</label>
+            </div>
+            @if(signupForm.submitted && !isCommercant){
+            <div class="invalid-feedback">
+              Vous devez répondre à cette question.
+            </div>
+            }
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Bouton de soumission -->
+    <div class="mb-5">
+      <button class="btn btn-outline-primary btn-lg offset-4 col-4" type="submit">
+        {{ isLoading ? 'En cours...' : 'Inscription' }}
+      </button>
+    </div>
+  </form>
+</div>

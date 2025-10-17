@@ -1,0 +1,67 @@
+<div class="container py-5">
+  <h1 class="mb-5">Votre Panier</h1>
+  <div class="row">
+    <div class="col-lg-8">
+      <!-- Cart Items -->
+      <div class="card mb-4">
+        <div class="card-body">
+          @for(item of panierComplet; track $index){
+          <div class="row cart-item mb-3">
+            <div class="col-md-3">
+              <img src="{{item.photos}}" alt="Product Image" class="img-fluid rounded">
+            </div>
+            <div class="col-md-4">
+              <h5 class="card-title">{{ item.nom }}</h5>
+              <p><small>Vendu par : {{ item.commerce}}</small></p>
+
+            </div>
+            <div class="col-md-3">
+              <div class="input-group">
+                <button (click)="updateQuantity(item.id_produit, 'decrease')" class="btn btn-outline-secondary btn-sm"
+                  type="button">-</button>
+                <input style="max-width:60px" type="text"
+                  class="form-control form-control-sm text-center quantity-input" [value]="item.quantite"   [(ngModel)]="item.quantite"
+                  (change)="updateQuantityManually(item.id_produit, item.quantite)" min="1" [max]="item.stock">
+                <button (click)="updateQuantity(item.id_produit, 'increase')" class="btn btn-outline-secondary btn-sm"
+                  type="button">+</button>
+              </div>
+            </div>
+            <div class="col-md-2 text-end">
+              <p class="fw-bold">{{ formatPrix(item.Prix * item.quantite)}} €</p>
+              <button (click)="removeFromCart(item.id_produit)" class="btn btn-sm btn-light">
+                <fa-icon [icon]="faTrash"></fa-icon>
+              </button>
+            </div>
+          </div>
+          <hr>
+          }
+          <!-- Continue Shopping Button -->
+          <div class="text-start mb-4">
+            <a href="commerce" class="btn btn-outline-primary">
+              <i class="bi bi-arrow-left me-2"></i>Retour aux boutiques
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <!-- Cart Summary -->
+      <div class="card cart-summary">
+        <div class="card-body">
+          <h5 class="card-title mb-4">Résumé</h5>
+          <div class="d-flex-col justify-content-between mb-3">
+            <p> Total articles : {{formatPrix(prixTotal)}}€  </p>
+            <p> Préparation: 20€  </p>
+            <p>Taxes : 12% </p>
+            <p><b>Prix Total :</b> {{formatPrix(prixTotal+20)}}€ dont {{formatPrix(prixTotal*20/100)}}€ de TVA</p>
+          </div>
+          <!-- @if(isAuthenticated){ -->
+            <a class="link" href="/checkout"> <button class="btn btn-primary w-100">Finir la commande</button> </a>
+          <!-- }@else{
+            <p>Vous devez être <a href="/login">connecté•e</a></p>
+          } -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

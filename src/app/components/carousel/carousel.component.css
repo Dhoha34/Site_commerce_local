@@ -1,0 +1,19 @@
+.carousel-item {
+    margin-top: 20vh;
+    height: 50vh;
+}
+
+.carousel-item img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#promotionCarousel {
+    margin-top: -8em;
+}

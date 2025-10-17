@@ -1,0 +1,15 @@
+<div>
+  <h2 class="span-2 text-center">Retrouvez tous vos commerces de la catégorie : {{title}}</h2>
+  <div class="row justify-content-center">
+    @for(commerce of commerces; track $index) {
+    <div class="card col-md-3 mx-2 my-3 p-0">
+        <img class="card-img-top" style="height: 15em;" src="{{commerce.photos}}" alt="Une vue du commerce">
+        <div class="card-body">
+          <h5 class="card-title">{{commerce.nom}}</h5>
+          <p class="card-text">{{commerce.descriptions}}</p>
+          <a href="/commerce/{{commerce.nom}}" class="btn btn-primary">Visiter</a>
+        </div>
+    </div>
+  }      
+  </div>
+</div>

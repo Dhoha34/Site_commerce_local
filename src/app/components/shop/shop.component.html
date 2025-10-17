@@ -1,0 +1,75 @@
+<div class="container-fluid">
+    <h3 class="text-primary mb-4">{{ 'Mon Commerce' }}</h3>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">
+                <label>Nom :</label>
+                <input type="text" [(ngModel)]="commerceInfo.nom" name="name" class="form-control"
+                    placeholder="Nom du commerce">
+            </h5>
+            <p class="card-text">
+                <label>Adresse :</label>
+                <input type="text" [(ngModel)]="commerceInfo.adresse" name="adress" class="form-control"
+                    placeholder="Adresse">
+            </p>
+            <p class="card-text">
+                <label>Téléphone :</label>
+                <input type="text" [(ngModel)]="commerceInfo.telephone" name="telephone" class="form-control"
+                    placeholder="Téléphone">
+            </p>
+            <p class="card-text">
+                <label>Email :</label>
+                <input type="email" [(ngModel)]="commerceInfo.email" name="email" class="form-control"
+                    placeholder="Email">
+            </p>
+            <p class="card-text">
+                <label>SIRET :</label>
+                <input type="text" [(ngModel)]="commerceInfo.SIRET" name="SIRET" class="form-control"
+                    placeholder="Numéro de SIRET">
+            </p>
+            <p class="card-text">
+                <label>Photos :</label>
+                <input type="file" name="photos" (change)="onFileSelected($event)" class="form-control">
+            </p>
+            <p class="card-text">
+                <label>Description :</label>
+                <textarea [(ngModel)]="commerceInfo.descriptions" name="description" class="form-control"
+                    placeholder="Description"></textarea>
+            </p>
+            <p class="card-text">
+                <label>Mots-clés :</label>
+                <input type="text" [(ngModel)]="commerceInfo.mots_cles" name="keywords" class="form-control"
+                    placeholder="Mots-clés">
+            </p>
+            <p class="card-text">
+                <label>Catégorie :</label>
+                <select [(ngModel)]="commerceInfo.categories" name="categories" class="form-control">
+                    <option value="" disabled selected>Sélectionnez une catégorie</option>
+                    <option value="beauté">Beauté</option>
+                    <option value="high-tech">High-Tech</option>
+                    <option value="loisirs">Loisirs</option>
+                    <option value="maison">Maison</option>
+                    <option value="mode">Mode</option>
+                    <option value="restauration">Restauration</option>
+                </select>
+            </p>
+            <h5 class="card-title">{{ 'Horaires d\'ouverture' }}</h5>
+            @for( jour of ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']; track
+            $index ){
+            <div>
+                <div class="mb-3">
+                    <label class="form-label text-primary">{{ jour.charAt(0).toUpperCase() + jour.slice(1)
+                        }} :</label>
+                    <input type="text" [(ngModel)]="commerceInfo.horaires[jour].ouverture"
+                        name="horaires[jour].ouverture" class="form-control" placeholder="Ouverture">
+                    <input type="text" [(ngModel)]="commerceInfo.horaires[jour].fermeture"
+                        name="horaires[jour].fermeture" class="form-control" placeholder="Fermeture">
+                </div>
+            </div>
+            }
+            <button class="btn btn-primary" (click)="saveCommerceInfo()">Sauvegarder les
+                informations</button>
+            <button class="btn btn-danger" (click)="deleteCommerceInfo()">Supprimer mon commerce</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+  <div class="d-flex">
+    <div class="toggle-btn-container">
+      <label class="switch">
+        <input id="input" type="checkbox" (change)="toggle()" [checked]="isDarkMode" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    @if(isDarkMode){
+    <span class="mx-2"> Mode Jour </span>
+    } @else {
+    <span class="mx-2"> Mode Nuit </span>
+    }
+  </div>

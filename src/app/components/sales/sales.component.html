@@ -1,0 +1,15 @@
+<div class="container-fluid">
+    <h3 class="text-primary mb-4">{{ 'Nos Promotions' }}</h3>
+    <button class="btn btn-primary mb-4" (click)="addPromotion()">Ajouter une promotion</button>
+    @for(promotion of promotions; track $index) {
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">{{ promotion.name }}</h5>
+            <p class="card-text">Date : {{ promotion.date }}</p>
+            <p class="card-text">{{ promotion.description }}</p>
+            <button class="btn btn-warning" (click)="editPromotion(promotion)">Modifier</button>
+            <button class="btn btn-danger" (click)="deletePromotion(promotion)">Supprimer</button>
+        </div>
+    </div>
+    }
+</div>

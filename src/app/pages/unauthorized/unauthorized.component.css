@@ -1,0 +1,31 @@
+.error-page {
+    min-height: 100vh;
+}
+
+.error-container {
+    max-width: 600px;
+}
+
+.error-code {
+    font-size: 12rem;
+    font-weight: 900;
+    background: linear-gradient(to right, #787575, rgb(74, 74, 74));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pulse 2s infinite;
+}
+
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}

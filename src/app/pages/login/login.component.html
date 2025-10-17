@@ -1,0 +1,61 @@
+<h2 class="text-primary text-center mb-4 fw-bold" id="formTitle">{{ title }}</h2>
+
+      <!-- Message de succès -->
+      @if(successMessage) {
+        <div class="alert alert-success">
+          {{ successMessage }}
+        </div>
+      }
+
+      @if(failMessage) {
+        <div class="alert alert-danger">
+          {{ failMessage }}
+        </div>
+      }
+
+<!-- (ngSubmit) :la méthode onSubmit est appelée lorsque le formulaire est soumis -->
+<form (ngSubmit)="onSubmit(loginForm)" #loginForm="ngForm"class=" border border-primary p-4 rounded shadow-sm mx-auto" 
+  role="form" aria-labelledby="formTitle"style="max-width: 500px;" >
+
+    <!-- Champ Email -->
+    <div class="mb-3 light">
+        <label for="id-email" class="text-primary" id="label-email">{{mail}}</label>
+         <!-- Le ngModel est utilisé pour la liaison bidirectionnelle des données 
+             Il lie la valeur de l'input à la variable email dans le composant -->
+        <input type="email" name="email" id="id-email" [(ngModel)]="email" class="form-control bg-lightblue" required aria-required="true" aria-describedby="email-error" placeholder="Entrez votre adresse email"/>
+        <!-- Si le formulaire a été soumis et que le champ email est vide, affiche un message d'erreur -->
+        @if(loginForm.submitted && !email){
+        <div class="invalid-feedback light" id="email-error">
+            L'email est requis.
+        </div>
+      }
+    </div>
+
+    <!-- Champ Mot de passe -->
+    <div class="mb-3 light">
+        <label for="id-password" class="text-primary" id="label-password">{{mot_de_passe}}</label>
+        <input type="password" name="password" id="id-password" [(ngModel)]="password" class="form-control bg-lightblue"required 
+        aria-required="true" aria-describedby="password-error" placeholder="Entrez votre mot de passe" /> 
+        <!-- aria-required="true" Indique que ce champ est requis pour la soumission du formulaire -->
+        <!-- Affiche un message d'erreur si le mot de passe est vide après soumission du formulaire -->
+        @if(loginForm.submitted && !password){
+        <div class="invalid-feedback" id="password-error">
+            Mot de passe est requis.
+        </div>
+      }
+    </div>
+
+    <!-- Bouton de soumission -->
+    <div class="mb-3 light">
+      <!-- Désactive le bouton de soumission tant que le formulaire n'est pas valide -->
+        <button class="btn btn-lg btn-outline-primary" type="submit">
+            Connexion
+        </button>
+    </div>
+</form>
+
+<div class="mb-3 d-flex justify-content-center">
+    <a class="btn btn-link text-primary" href="/signup" role="button">
+      S'inscrire
+    </a>
+</div>

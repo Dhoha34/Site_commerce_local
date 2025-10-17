@@ -1,0 +1,29 @@
+<form class="d-flex mt-3" role="search" (submit)="onSearch()">
+    <input class="form-control me-2" type="search" placeholder="Rechercher" aria-label="Search" [(ngModel)]="query"
+        name="query">
+    <button class="btn btn-outline-success" type="submit"><fa-icon [icon]="faSearch"></fa-icon></button>
+</form>
+
+<!-- Affiche le message d'erreur s'il existe -->
+@if(errorMessage) {
+<div class="alert alert-warning" role="alert">
+    @for(line of errorMessage; track $index) {
+    <p>{{ line }}</p>
+    }
+</div>
+}
+
+<!-- Vérifie si le tableau 'results' contient des éléments -->
+@if(results.length > 0 && !errorMessage) {
+<div>
+    <ul>
+        <!-- On utilise @for pour itérer sur chaque élément du tableau 'results' -->
+        @for(commerce of results; track $index) {
+        <li>
+            <!-- Appelle onNavigate lors du clic sur le lien -->
+            <a [routerLink]="['/commerce', commerce.nom]" (click)="onNavigate(commerce.nom)">{{ commerce.nom }}</a>
+        </li>
+        }
+    </ul>
+</div>
+}

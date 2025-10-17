@@ -1,0 +1,32 @@
+<h2 class="text-center text-primary">{{title}}</h2>
+
+<div class="container my-5">
+  
+    <!-- (ngSubmit)="onSubmit() attribut Angular utilisé pour gérer l'envoi (soumission) d'un formulaire dans Angular. -->
+    <!-- l'événement ngSubmit est déclenché et ce dernier appelle la méthode onSubmit() du composant -->
+    <form class="form-group border border-primary p-4 rounded shadow-sm bg-light rounded col-md-6 mx-auto" (ngSubmit)="onSubmit()">
+      
+        <div class="mb-3">
+            <label for="contenu" class="form-label text-primary">Votre commentaire</label>
+            <!-- [(ngModel)]liaison bidirectionnelle (two-way binding)  : permet de lier un champ de formulaire textarea à une propriété du composant(ex : comment)-->
+            <!-- liaison bidirectionnelle permet de synchroniser les données entre la vue (interface utilisateur) et le modèle (les propriétés du composant) sans avoir besoin d'écrire beaucoup de code supplémentaire -->
+            <textarea id="contenu" name="contenu" class="form-control" [(ngModel)]="contenu" required placeholder="Écrivez votre commentaire ici..." rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="note" class="form-label text-primary">Votre note</label>
+            @for( star of stars; track $index){
+            <div class="d-flex">
+                <span> 
+                    (click)="setRating(i + 1)"
+                    <!-- [ngClass]="{'text-warning': note >= i + 1, 'text-muted': note < i + 1}" -->
+                    class="fa fa-star fa-2x cursor-pointer">
+                </span>
+            </div>
+        }   
+          </div>
+        
+        <button type="submit" class="btn btn-primary w-100">Soumettre</button>
+    
+    </form>
+</div>

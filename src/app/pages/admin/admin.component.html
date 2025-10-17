@@ -1,0 +1,127 @@
+<div class="d-flex flex-column flex-md-row">
+  <!-- Sidebar (menu latéral) -->
+  <div class="bg-dark text-white p-4 col-12 col-md-3 border rounded" id="sidebar">
+    <h3 (click)="afficherSection('home')" class="text-center mb-4">{{title}}</h3>
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link text-white" href="#"><fa-icon [icon]="faUsers" class="me-2"></fa-icon> Liste des Clients</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" (click)="afficherSection('shop_list')"><fa-icon [icon]="faStore" class="me-2"></fa-icon> Liste des
+          Commerçants</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" href="#"><fa-icon [icon]="faFileAlt" class="me-2"></fa-icon> Fichiers des
+          Inscriptions</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" href="#"><fa-icon [icon]="faCogs" class="me-2"></fa-icon> Contrôler les Pages</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" href="#"><fa-icon [icon]="faUsersCog" class="me-2"></fa-icon> Gérer l'Espace
+          Communautaire</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" href="#"><fa-icon [icon]="faChartLine" class="me-2"></fa-icon> Statistiques</a>
+      </li>
+      <!-- Bouton de déconnexion -->
+      <li class="nav-item mt-4">
+        <a class="nav-link text-white btn btn-danger w-100" href="/login"><fa-icon [icon]="faSignOutAlt"
+            class="me-2"></fa-icon> Se Déconnecter</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Contenu principal -->
+  <div class="container-fluid p-4 bg-light border rounded ms-0 col-12 col-md-9">
+    <!-- Section Statistiques -->
+    @if(sectionActive==="home"){
+    <div class="row mb-4 justify-content-center">
+      <div class="col-12 col-md-8">
+        <div class="card bg-light text-dark">
+          <div class="card-body text-center">
+            <h3 class="card-title">Statistiques</h3>
+            <p>Consulter les statistiques générales du site.</p>
+            <p><strong>Clients inscrits : 245</strong></p>
+            <p><strong>Commerçants inscrits : 120</strong></p>
+            <p><strong>Visites aujourd'hui : 500</strong></p>
+            <a href="#" class="btn btn-primary">Voir les détails</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Actions Rapides -->
+    <div class="row mb-4">
+      <div class="col-12 col-md-4 mb-4">
+        <div class="card bg-warning text-white">
+          <div class="card-body text-center">
+            <fa-icon [icon]="faUsers" class="me-2 fa-3x mb-3"></fa-icon>
+            <h5 class="card-title">Liste des Clients</h5>
+            <p>Consulter les clients inscrits / Supprimer les autorisations passées.</p>
+            <a href="#" class="btn btn-light">Accéder</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 mb-4">
+        <div class="card bg-info text-white">
+          <div class="card-body text-center">
+            <fa-icon [icon]="faStore" class="me-2 fa-3x mb-3"></fa-icon>
+            <h5 class="card-title">Liste des Commerçants</h5>
+            <p>Consulter les commerçants inscrits.</p>
+            <a (click)="afficherSection('shop_list')" class="btn btn-light">Accéder</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 mb-4">
+        <div class="card bg-success text-white">
+          <div class="card-body text-center">
+            <fa-icon [icon]="faFileAlt" class="me-2 fa-3x mb-3"></fa-icon>
+            <h5 class="card-title">Fichiers des Inscriptions</h5>
+            <p>Valider les commerces postulants / Supprimer les autorisations passées.</p>
+            <a href="#" class="btn btn-light">Accéder</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Gestion du Site -->
+    <div class="row mb-4">
+      <div class="col-12 col-md-4 mb-4">
+        <div class="card bg-primary text-white">
+          <div class="card-body text-center">
+            <fa-icon [icon]="faCogs" class="me-2 fa-3x mb-3"></fa-icon>
+            <h5 class="card-title">Contrôler le Contenu</h5>
+            <p>Modifier les éléments des pages du site.</p>
+            <a href="#" class="btn btn-light">Accéder</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 mb-4">
+        <div class="card bg-secondary text-white">
+          <div class="card-body text-center">
+            <fa-icon [icon]="faUsersCog" class="me-2 fa-3x mb-3"></fa-icon>
+            <h5 class="card-title">Gérer l'Espace Communautaire</h5>
+            <p>Modérer les annonces et commentaires des utilisateurs.</p>
+            <a href="#" class="btn btn-light">Accéder</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 mb-4">
+        <div class="card bg-danger text-white">
+          <div class="card-body text-center">
+            <fa-icon [icon]="faChartLine" class="me-2 fa-3x mb-3"></fa-icon>
+            <h5 class="card-title">Statistiques</h5>
+            <p>Accéder aux statistiques et services rapides.</p>
+            <a href="#" class="btn btn-light">Accéder</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+
+    @if(sectionActive==="shop_list"){
+      <shop-list></shop-list>
+    }
+  </div>
+</div>

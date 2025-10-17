@@ -1,0 +1,44 @@
+<!-- <h2>Test pour afficher des trucs</h2> -->
+
+@if(commerce){
+<div>
+  <h2>{{ commerce.nom }}</h2>
+</div>
+<div class="row mb-3" id="range">
+  <div id="map" class="col-7" style="height:400px; z-index: 1;"></div>
+  <div class="col-5"><img src="{{ commerce.photos }}" style="height:400px"/></div>
+</div>
+<div class="row">
+  <div class="col-7">
+    <h4>Description :</h4>
+    <p>{{ commerce.descriptions}}</p>
+    <p><fa-icon [icon]="faStore"></fa-icon>{{ commerce.adresse }}</p>
+    <a class="nav-link my-2" href="tel:{{commerce.telephone}}"><fa-icon [icon]="faPhone"></fa-icon>{{ commerce.telephone }} </a>
+    <a class="nav-link my-2" href="mailto:{{commerce.email}}"><fa-icon [icon]="faEnvelope"></fa-icon>{{ commerce.email}}</a>
+    <h4>Voir nos produits :</h4>
+    <a href="/boutique/{{commerce.nom}}" class="btn btn-primary mt-4">Accès à la boutique</a>
+  </div>
+
+  <div class="col-4">
+    <h4>Horaires :</h4>
+    <table class="table table-striped">
+      <thead class="thead-light">
+        <tr>
+          <th>Jours</th>
+          <th>Ouverture</th>
+          <th>Fermeture</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(horaire of horaires; track $index){
+          <tr>
+            <th> {{horaire.nom_jour}}</th>
+            <td> {{horaire.ouverture}}</td>
+            <td> {{horaire.fermeture}}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+}

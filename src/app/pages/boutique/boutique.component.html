@@ -1,0 +1,28 @@
+<div>
+  <h2 class="span-2 text-center">Retrouvez tous les produits disponible chez {{title}}</h2>
+  <div class="row justify-content-center">
+    @for(produit of produits; track $index) {
+    <div class="card col-md-3 mx-2 my-3 py-2">
+      <img class="card-img-top" src="{{produit.produit_photos}}" alt="Une vue du commerce">
+      <div class="card-body">
+        <h5 class="card-title">{{produit.produit_nom}}</h5>
+        <p class="card-text">{{produit.produit_description}}</p>
+        <p class="card-text">{{produit.Prix}} €</p>
+        <button class="btn btn-primary" (click)="ajouterAuPanier(produit.id_produit)">Ajouter au panier</button>
+      </div>
+    </div>
+    }
+  </div>
+
+  @if(addPanier) {
+    <div class="alert alert-success">
+      {{ addPanier }}
+    </div>
+  }
+  
+  <div class="row justify-content-center">
+    <div class="col-md-3 my-3">
+      <a href="/commerce/{{title}}" class="btn btn-primary">Retour à la page commerce</a>
+    </div>
+  </div>
+</div>

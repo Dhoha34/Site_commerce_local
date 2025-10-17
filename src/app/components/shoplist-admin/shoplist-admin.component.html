@@ -1,0 +1,27 @@
+<table class="table table-striped table-hover">
+  <thead class="thead-dark">
+    <tr class="text-center">
+      <th class="table-primary">N°</th>
+      <th class="table-primary">Nom</th>
+      <th class="table-primary">Prenom</th>
+      <th class="table-primary">Contact</th>
+      <th class="table-primary">Valider</th>
+    </tr>
+  </thead>
+  <tbody class="text-center">
+    <!-- Utilisation de @for pour itérer sur les commerçants -->
+    @for(user of users; track $index){
+    <tr>
+      <td>{{ user.id_usager }}</td>
+      <td>{{ user.nom }}</td>
+      <td>{{ user.prenom }}</td>
+      <td>{{ user.telephone }}</td>
+      <td>
+        <!-- Ici tu peux ajouter un bouton pour valider l'usager comme commerçant -->
+        <button class="btn btn-outline-primary mx-3" (click)="validateAsCommercant(user)">Valider</button>
+        <button class="btn btn-outline-danger" (click)="refusCommercant(user)">Refuser</button>
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>

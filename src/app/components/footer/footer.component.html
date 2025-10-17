@@ -1,0 +1,25 @@
+<footer class="bg-body-tertiary p-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <p>{{ title }}</p>
+                <a class="nav-link" href="mailto: contact-service@frontignan.com"><fa-icon
+                        [icon]="faEnvelope"></fa-icon>{{ contact }}</a>
+                <a class="nav-link" href="tel: 06 22 07 08 09"><fa-icon [icon]="faPhone"></fa-icon>{{ phone }}</a>
+                <a href="https://facebook.com" target="_blank"><fa-icon [icon]="faFacebook"
+                        class="text-secondary"></fa-icon></a>
+                <a href="https://twitter.com" target="_blank"><fa-icon [icon]="faTwitter"
+                        class="text-secondary"></fa-icon></a>
+                <a href="https://instagram.com" target="_blank"><fa-icon [icon]="faInstagram"
+                        class="text-secondary"></fa-icon></a>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p [innerHTML]="droit">{{ droit }}</p>
+                <a class="nav-link" href="legal">{{ mention }}</a>
+                <a class="nav-link" href="plan">{{ plan }}</a>
+                <a class="nav-link list" href="admin"><fa-icon [icon]="faStore"></fa-icon> {{ admin }} </a>
+
+            </div>
+        </div>
+    </div>
+</footer>

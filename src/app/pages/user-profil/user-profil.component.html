@@ -1,0 +1,158 @@
+<div class="container-fluid">
+  <h1 class="fw-bold text-dark text-center mb-4">{{ title }}</h1>
+  <div class="row">
+    <!-- Colonne gauche (menu) -->
+    <nav class="col-12 col-md-3 bg-white p-4 border-end" role="navigation">
+      <ul class="list-unstyled">
+        <li class="nav-item mb-3">
+          <button class="nav-link text-primary p-2" (click)="afficherSection('coordonnees')">
+            <fa-icon [icon]="faUser" class="me-2"></fa-icon>{{contact}}
+          </button>
+        </li>
+        <li class="nav-item mb-3">
+          <button class="nav-link text-primary p-2" (click)="afficherSection('commandes')">
+            <fa-icon [icon]="faBox" class="me-2"></fa-icon>{{commandes}}
+          </button>
+        </li>
+        <li class="nav-item mb-3">
+          <button class="nav-link text-primary p-2" (click)="afficherSection('parametres')">
+            <fa-icon [icon]="faCogs" class="me-2"></fa-icon> {{compte}}
+          </button>
+        </li>
+
+        <!-- Bouton de déconnexion -->
+        <div class="d-flex justify-content-center mt-4">
+          <button class="btn btn-outline-primary" aria-label="Me déconnecter" (click)="deconnecter()">
+            <fa-icon [icon]="faSignOutAlt" class="me-4"></fa-icon> {{deconnexion}}
+          </button>
+        </div>
+      </ul>
+    </nav>
+
+    <!-- Colonne droite -->
+    <div class="col-12 col-md-8 mx-auto bg-light p-4 border rounded-3 pb-4 mb-4">
+      <!-- Section des coordonnées -->
+      @if(sectionActive === 'coordonnees'){
+      <div>
+        
+      <!-- Message de succès -->
+      @if(successMessage) {
+        <div class="alert alert-success">
+          {{ successMessage }}
+        </div>
+      }
+
+      @if(failMessage) {
+        <div class="alert alert-danger">
+          {{ failMessage }}
+        </div>
+      }
+
+        <h3 class="text-primary mb-4">{{contact}}</h3>
+        <form (ngSubmit)="onEditProfil()">
+          <div class="mb-3">
+            <label for="nom" class="form-label text-primary">Nom</label>
+            <input type="text" id="nom" [(ngModel)]="usager.nom" name="nom"
+              class="form-control">
+          </div>
+          <div class="mb-3">
+            <label for="prenom" class="form-label text-primary">Prénom</label>
+            <input type="text" id="prenom" [(ngModel)]="usager.prenom" name="prenom"
+              class="form-control">
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label text-primary">Email</label>
+            <input type="email" id="email" [(ngModel)]="usager.email" name="email"
+              class="form-control">
+          </div>
+          <div class="mb-3">
+            <label for="telephone" class="form-label text-primary">Téléphone</label>
+            <input type="tel" id="telephone" [(ngModel)]="usager.telephone" name="telephone" class="form-control">
+          </div>
+          <button class="btn btn-primary" type="submit">Modifier</button>
+        </form>
+      </div>
+      }
+
+      <!-- Section des dernières commandes -->
+      @if (sectionActive === 'commandes'){
+      <div>
+        <h3 class="text-primary mb-4">{{commandes}}</h3>
+        @if(order.length === 0){
+        <p>Aucune commande récente à afficher pour le moment.</p>
+        }@else{
+        <div className="row">
+          <div className="col table-responsive">
+            <table class="table table-striped table-borderless">
+              <thead>
+                <tr>
+                  <th scope="col">Numéro de commande</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Point de retrait</th>
+                  <th scope="col">Etat</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (commande of order; track $index) {
+                <tr (click)="toggleDetails($index)">
+                  <td>{{ commande.numero_commande }}</td>
+                  <td>{{ commande.date | date: 'dd/MM/yyyy' }}</td>
+                  <td>{{ commande.total | currency: 'EUR' }}</td>
+                  <td>{{ commande.magasin_retrait }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="{
+                        'badge-success': commande.etat === 'pret',
+                        'badge-warning': commande.etat === 'en cours',
+                        'badge-secondary': commande.etat === 'terminee',
+                        'badge-danger': commande.etat === 'annule'
+                    }">
+                        {{ getEtatLabel(commande.etat) }}
+                    </span>
+                </td>                </tr>
+                @if (orderDetailIndex === $index) {
+                <tr>
+                  <td colspan="5">
+                    <div class="menu-deroulant">
+                      <ul>
+                        @for (item of commande.produits; track $index) {
+                        <li>
+                          {{ item.nom }} - {{ item.quantite }} x {{ item.prix | currency: 'EUR' }}
+                        </li>
+                        }
+                      </ul>
+                    </div>
+                  </td>
+                </tr>
+                } }
+              </tbody>
+            </table>
+          </div>
+        </div>
+        }
+      </div>
+      }
+
+      <!-- Section des paramètres du compte -->
+      @if (sectionActive === 'parametres'){
+        @if(successMessage) {
+          <div class="alert alert-success">
+            {{ successMessage }}
+          </div>
+        }
+  
+        @if(failMessage) {
+          <div class="alert alert-danger">
+            {{ failMessage }}
+          </div>
+        }
+        
+      <div>
+        <h3 class="text-primary mb-4">{{compte}}</h3>
+        <button class="btn btn-danger" (click)="supprimerCompte(idUsager)"
+          aria-label="Supprimer mon compte">{{suppression}}</button>
+      </div>
+      }
+    </div>
+  </div>
+</div>
